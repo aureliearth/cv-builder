@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeAI — AI-Powered ATS-Friendly Resume Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ═══════════════════ Toast Notification ═══════════════════ -->
+  <div id="toast" class="toast" role="alert" aria-live="polite">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMsg">Saved!</span>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       LANDING PAGE
+       ══════════════════════════════════════════════════════════════ -->
+  <div id="page-landing" class="page page-landing active">
+    <!-- Navigation -->
+    <nav class="landing-nav">
+      <div class="container landing-nav-inner">
+        <div class="landing-logo">
+          <i class="fas fa-scroll"></i>
+          <span>Resume<span class="highlight">AI</span></span>
+        </div>
+        <div class="landing-nav-links">
+          <a href="#features" class="landing-nav-link">Features</a>
+          <a href="#templates" class="landing-nav-link">Templates</a>
+          <a href="#pricing" class="landing-nav-link">Pricing</a>
+          <a href="#faq" class="landing-nav-link">FAQ</a>
+        </div>
+        <div class="landing-nav-actions">
+          <button class="btn btn-ghost landing-btn" id="landingLoginBtn">Sign In</button>
+          <button class="btn btn-primary landing-btn" id="landingRegisterBtn">Get Started Free</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <i class="fas fa-sparkles"></i>
+              <span>AI-Powered Resume Builder</span>
+            </div>
+            <h1 class="hero-title">
+              Land More Interviews with<br/>
+              <span class="highlight">AI-Optimized</span> Resumes
+            </h1>
+            <p class="hero-subtitle">
+              Build ATS-friendly resumes and cover letters in minutes. Our AI analyzes job descriptions, optimizes keywords, and formats your resume to pass applicant tracking systems.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" id="heroCtaBtn">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                Start Building Free
+              </button>
+              <button class="btn btn-outline btn-lg" id="heroDemoBtn">
+                <i class="fas fa-play"></i>
+                See How It Works
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <span class="hero-stat-num">50K+</span>
+                <span class="hero-stat-label">Resumes Created</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat-num">92%</span>
+                <span class="hero-stat-label">Interview Rate</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat-num">4.9★</span>
+                <span class="hero-stat-label">User Rating</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-dashboard-mock">
+              <div class="mock-header">
+                <div class="mock-dots"><span></span><span></span><span></span></div>
+                <div class="mock-title">Resume Preview</div>
+              </div>
+              <div class="mock-body">
+                <div class="mock-line mock-name"></div>
+                <div class="mock-line mock-contact"></div>
+                <div class="mock-divider"></div>
+                <div class="mock-section">
+                  <div class="mock-section-title"></div>
+                  <div class="mock-line mock-w40"></div>
+                  <div class="mock-line mock-w70"></div>
+                  <div class="mock-line mock-w55"></div>
+                </div>
+                <div class="mock-section">
+                  <div class="mock-section-title"></div>
+                  <div class="mock-line mock-w60"></div>
+                  <div class="mock-line mock-w45"></div>
+                  <div class="mock-line mock-w75"></div>
+                </div>
+              </div>
+              <div class="mock-badge-ats">
+                <i class="fas fa-check-circle"></i>
+                <span>ATS Score: 94/100</span>
+              </div>
+            </div>
+            <div class="hero-float-card card-1">
+              <i class="fas fa-robot"></i>
+              <span>AI Suggestions</span>
+            </div>
+            <div class="hero-float-card card-2">
+              <i class="fas fa-file-pen"></i>
+              <span>Live Preview</span>
+            </div>
+            <div class="hero-float-card card-3">
+              <i class="fas fa-shield-check"></i>
+              <span>ATS Optimized</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-gradient-bg"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+      <div class="container">
+        <div class="section-label">Features</div>
+        <h2 class="section-title">Everything You Need to<br/>Land Your Dream Job</h2>
+        <p class="section-subtitle">AI-powered tools to create professional, ATS-friendly resumes that get you noticed.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-wand-magic-sparkles"></i>
+            </div>
+            <h3>AI-Powered Writing</h3>
+            <p>Smart suggestions for bullet points, summaries, and skills based on your experience and target role.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-shield-check"></i>
+            </div>
+            <h3>ATS Optimization</h3>
+            <p>Real-time scoring and feedback to ensure your resume passes applicant tracking systems.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-eye"></i>
+            </div>
+            <h3>Live Preview</h3>
+            <p>See your resume update in real-time as you type. Instantly preview changes across all templates.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-file-export"></i>
+            </div>
+            <h3>Export Anywhere</h3>
+            <p>Download as PDF or print directly. Your resume is formatted perfectly for every job application.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-layer-group"></i>
+            </div>
+            <h3>Multiple Templates</h3>
+            <p>Choose from professionally designed templates optimized for different industries and roles.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h3>Cover Letter Generator</h3>
+            <p>Generate tailored cover letters that complement your resume. Customize tone and focus for each application.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Templates Preview Section -->
+    <section class="templates-preview" id="templates">
+      <div class="container">
+        <div class="section-label">Templates</div>
+        <h2 class="section-title">Professional Templates<br/>Designed for Success</h2>
+        <p class="section-subtitle">Each template is ATS-optimized and professionally designed for different industries.</p>
+        <div class="templates-showcase">
+          <div class="template-card">
+            <div class="template-thumb">
+              <div class="template-thumb-inner temp-classic">
+                <div class="tt-name">John Anderson</div>
+                <div class="tt-line"></div>
+                <div class="tt-heading">Experience</div>
+                <div class="tt-text"></div>
+                <div class="tt-text tt-w70"></div>
+              </div>
+            </div>
+            <div class="template-info">
+              <h4>Classic Professional</h4>
+              <p>Traditional layout, perfect for corporate roles and experienced professionals.</p>
+              <div class="template-tags">
+                <span>Corporate</span>
+                <span>Banking</span>
+                <span>Management</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-card">
+            <div class="template-thumb">
+              <div class="template-thumb-inner temp-modern">
+                <div class="tt-sidebar">
+                  <div class="tt-avatar"></div>
+                  <div class="tt-line"></div>
+                  <div class="tt-line tt-w60"></div>
+                </div>
+                <div class="tt-main">
+                  <div class="tt-name">Sarah Chen</div>
+                  <div class="tt-heading">Experience</div>
+                  <div class="tt-text"></div>
+                  <div class="tt-text tt-w70"></div>
+                </div>
+              </div>
+            </div>
+            <div class="template-info">
+              <h4>Modern Split</h4>
+              <p>Contemporary two-column design, great for creative roles and tech positions.</p>
+              <div class="template-tags">
+                <span>Tech</span>
+                <span>Creative</span>
+                <span>Marketing</span>
+              </div>
+            </div>
+          </div>
+          <div class="template-card">
+            <div class="template-thumb">
+              <div class="template-thumb-inner temp-minimal">
+                <div class="tt-name">Alex Rivera</div>
+                <div class="tt-line tt-w40"></div>
+                <div class="tt-line"></div>
+                <div class="tt-heading">Experience</div>
+                <div class="tt-text tt-w80"></div>
+                <div class="tt-text tt-w60"></div>
+              </div>
+            </div>
+            <div class="template-info">
+              <h4>Minimal Clean</h4>
+              <p>Clean, minimal design that highlights content. Ideal for startups and design roles.</p>
+              <div class="template-tags">
+                <span>Startup</span>
+                <span>Design</span>
+                <span>Product</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-label">Testimonials</div>
+        <h2 class="section-title">Trusted by Job Seekers<br/>Around the World</h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"ResumeAI helped me land interviews at 3 top tech companies within a week. The ATS optimization is incredible."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" style="background:#4f6ef7">M</div>
+              <div class="testimonial-info">
+                <strong>Michael Chen</strong>
+                <span>Software Engineer at Google</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card featured">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"I was struggling to get callbacks until I used ResumeAI. The AI suggestions transformed my resume completely."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" style="background:#10b981">S</div>
+              <div class="testimonial-info">
+                <strong>Sarah Johnson</strong>
+                <span>Product Manager at Stripe</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"The cover letter generator saved me hours of work. Each letter is personalized and sounds natural. Highly recommend!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" style="background:#f59e0b">D</div>
+              <div class="testimonial-info">
+                <strong>David Park</strong>
+                <span>Marketing Lead at Shopify</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+      <div class="container">
+        <div class="section-label">Pricing</div>
+        <h2 class="section-title">Simple, Transparent<br/>Pricing</h2>
+        <p class="section-subtitle">Start for free. Upgrade when you need more power.</p>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-badge">Free</div>
+            <div class="pricing-price">
+              <span class="pricing-amount">$0</span>
+              <span class="pricing-period">/month</span>
+            </div>
+            <ul class="pricing-features">
+              <li><i class="fas fa-check"></i> 1 Resume</li>
+              <li><i class="fas fa-check"></i> Basic AI Suggestions</li>
+              <li><i class="fas fa-check"></i> ATS Score Check</li>
+              <li><i class="fas fa-check"></i> PDF Export</li>
+              <li><i class="fas fa-check"></i> 1 Cover Letter</li>
+            </ul>
+            <button class="btn btn-outline pricing-btn landing-register-btn">Get Started</button>
+          </div>
+          <div class="pricing-card popular">
+            <div class="pricing-badge popular-badge">
+              <i class="fas fa-crown"></i> Popular
+            </div>
+            <div class="pricing-price">
+              <span class="pricing-amount">$12</span>
+              <span class="pricing-period">/month</span>
+            </div>
+            <ul class="pricing-features">
+              <li><i class="fas fa-check"></i> Unlimited Resumes</li>
+              <li><i class="fas fa-check"></i> Advanced AI Writing</li>
+              <li><i class="fas fa-check"></i> Full ATS Optimization</li>
+              <li><i class="fas fa-check"></i> All Templates</li>
+              <li><i class="fas fa-check"></i> Unlimited Cover Letters</li>
+              <li><i class="fas fa-check"></i> Priority Support</li>
+            </ul>
+            <button class="btn btn-primary pricing-btn landing-register-btn">
+              <i class="fas fa-crown"></i> Start Free Trial
+            </button>
+          </div>
+          <div class="pricing-card">
+            <div class="pricing-badge">Pro</div>
+            <div class="pricing-price">
+              <span class="pricing-amount">$29</span>
+              <span class="pricing-period">/month</span>
+            </div>
+            <ul class="pricing-features">
+              <li><i class="fas fa-check"></i> Everything in Plus</li>
+              <li><i class="fas fa-check"></i> AI Interview Coach</li>
+              <li><i class="fas fa-check"></i> LinkedIn Optimization</li>
+              <li><i class="fas fa-check"></i> API Access</li>
+              <li><i class="fas fa-check"></i> Team Collaboration</li>
+              <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+            </ul>
+            <button class="btn btn-outline pricing-btn landing-register-btn">Get Started</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">Frequently Asked<br/>Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>What is ATS and why does it matter?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>ATS (Applicant Tracking System) is software used by employers to screen resumes. Over 75% of large companies use ATS to filter candidates. Our builder ensures your resume is formatted to pass these systems while highlighting your qualifications effectively.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Is ResumeAI really free?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! Our Free plan includes 1 resume, basic AI suggestions, ATS score checking, and PDF export. Upgrade to Plus for unlimited resumes and advanced features.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How does the AI optimization work?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Our AI analyzes job descriptions and compares them with your resume content. It suggests relevant keywords, action verbs, and improvements to increase your match rate with the target role.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Can I export my resume to PDF?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Absolutely! You can export to PDF or print directly from the app. All exports maintain ATS-friendly formatting.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Will my data be safe?</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Your data is stored locally in your browser. We never send your resume data to any server without your explicit permission. When you use AI features, only the data you choose to process is sent securely.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-card">
+          <h2>Ready to Land Your<br/>Dream Job?</h2>
+          <p>Join 50,000+ job seekers who have transformed their careers with ResumeAI.</p>
+          <button class="btn btn-primary btn-lg" id="ctaBtn">
+            <i class="fas fa-wand-magic-sparkles"></i>
+            Start Building Free
+          </button>
+          <p class="cta-note">No credit card required • Free forever</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="landing-logo">
+              <i class="fas fa-scroll"></i>
+              <span>Resume<span class="highlight">AI</span></span>
+            </div>
+            <p>AI-powered resume building tools to help you land your dream job.</p>
+          </div>
+          <div class="footer-links">
+            <h4>Product</h4>
+            <a href="#features">Features</a>
+            <a href="#templates">Templates</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div class="footer-links">
+            <h4>Company</h4>
+            <a href="#">About</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact</a>
+          </div>
+          <div class="footer-links">
+            <h4>Legal</h4>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Security</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 ResumeAI. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       AUTH PAGES
+       ══════════════════════════════════════════════════════════════ -->
+  <div id="page-login" class="page page-auth">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-logo">
+            <i class="fas fa-scroll"></i>
+            <span>Resume<span class="highlight">AI</span></span>
+          </div>
+          <h2>Welcome Back</h2>
+          <p>Sign in to continue building your resume</p>
+        </div>
+        <form id="loginForm" class="auth-form" autocomplete="off">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="you@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required />
+          </div>
+          <div class="auth-options">
+            <label class="checkbox-label">
+              <input type="checkbox" checked /> Remember me
+            </label>
+            <a href="#" class="auth-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">
+            <i class="fas fa-arrow-right-to-bracket"></i>
+            Sign In
+          </button>
+        </form>
+        <div class="auth-divider"><span>or continue with</span></div>
+        <div class="auth-social">
+          <button class="btn btn-outline social-btn">
+            <i class="fab fa-google"></i> Google
+          </button>
+          <button class="btn btn-outline social-btn">
+            <i class="fab fa-github"></i> GitHub
+          </button>
+        </div>
+        <p class="auth-footer-text">
+          Don't have an account? <a href="#" id="goToRegister">Create one</a>
+        </p>
+      </div>
+      <div class="auth-visual">
+        <div class="auth-visual-content">
+          <i class="fas fa-scroll"></i>
+          <h3>Build Your Future</h3>
+          <p>Create ATS-optimized resumes that land interviews.</p>
+          <div class="auth-visual-stats">
+            <div class="auth-stat">
+              <span class="auth-stat-num">50K+</span>
+              <span>Resumes Created</span>
+            </div>
+            <div class="auth-stat">
+              <span class="auth-stat-num">92%</span>
+              <span>Interview Rate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-register" class="page page-auth">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-logo">
+            <i class="fas fa-scroll"></i>
+            <span>Resume<span class="highlight">AI</span></span>
+          </div>
+          <h2>Create Your Account</h2>
+          <p>Start building ATS-optimized resumes for free</p>
+        </div>
+        <form id="registerForm" class="auth-form" autocomplete="off">
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" placeholder="Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" placeholder="you@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" placeholder="Create a strong password" required />
+          </div>
+          <div class="form-group">
+            <label for="regConfirm">Confirm Password</label>
+            <input type="password" id="regConfirm" placeholder="Confirm your password" required />
+          </div>
+          <div class="auth-options">
+            <label class="checkbox-label">
+              <input type="checkbox" required /> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit">
+            <i class="fas fa-user-plus"></i>
+            Create Free Account
+          </button>
+        </form>
+        <div class="auth-divider"><span>or continue with</span></div>
+        <div class="auth-social">
+          <button class="btn btn-outline social-btn">
+            <i class="fab fa-google"></i> Google
+          </button>
+          <button class="btn btn-outline social-btn">
+            <i class="fab fa-github"></i> GitHub
+          </button>
+        </div>
+        <p class="auth-footer-text">
+          Already have an account? <a href="#" id="goToLogin">Sign in</a>
+        </p>
+      </div>
+      <div class="auth-visual">
+        <div class="auth-visual-content">
+          <i class="fas fa-scroll"></i>
+          <h3>Start Free, Upgrade Later</h3>
+          <p>Join 50,000+ professionals who trust ResumeAI.</p>
+          <div class="auth-benefits">
+            <div class="auth-benefit"><i class="fas fa-check"></i> Free forever plan</div>
+            <div class="auth-benefit"><i class="fas fa-check"></i> AI-powered suggestions</div>
+            <div class="auth-benefit"><i class="fas fa-check"></i> ATS score analysis</div>
+            <div class="auth-benefit"><i class="fas fa-check"></i> Multiple templates</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       APP SHELL (Dashboard + All App Pages)
+       ══════════════════════════════════════════════════════════════ -->
+  <div id="page-app" class="page page-app">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <i class="fas fa-scroll"></i>
+          <span>Resume<span class="highlight">AI</span></span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" data-page="dashboard">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="sidebar-link" data-page="resume">
+          <i class="fas fa-file-pen"></i>
+          <span>Resume Builder</span>
+        </button>
+        <button class="sidebar-link" data-page="cover-letter">
+          <i class="fas fa-envelope"></i>
+          <span>Cover Letter</span>
+        </button>
+        <button class="sidebar-link" data-page="templates">
+          <i class="fas fa-layer-group"></i>
+          <span>Templates</span>
+        </button>
+        <button class="sidebar-link" data-page="ai-assistant">
+          <i class="fas fa-wand-magic-sparkles"></i>
+          <span>AI Assistant</span>
+        </button>
+        <button class="sidebar-link" data-page="settings">
+          <i class="fas fa-gear"></i>
+          <span>Settings</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="sidebarUser">
+          <div class="sidebar-avatar">J</div>
+          <div class="sidebar-user-info">
+            <span class="sidebar-user-name" id="sidebarUserName">Jane Doe</span>
+            <span class="sidebar-user-email" id="sidebarUserEmail">jane@email.com</span>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="sidebarLogout" title="Sign out">
+          <i class="fas fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-content">
+
+      <!-- Top Bar -->
+      <header class="app-topbar">
+        <button class="btn btn-ghost sidebar-toggle" id="sidebarToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="topbar-left">
+          <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-ghost" id="appThemeToggle" title="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button class="btn btn-primary btn-sm" id="appExportBtn">
+            <i class="fas fa-download"></i> Export
+          </button>
+        </div>
+      </header>
+
+      <div class="app-pages">
+
+        <!-- ═══ DASHBOARD ═══ -->
+        <div id="app-dashboard" class="app-page active">
+          <div class="dash-welcome">
+            <h1>Welcome back, <span id="dashUserName">Jane</span> 👋</h1>
+            <p>Here's an overview of your resume progress.</p>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="dash-stats">
+            <div class="stat-card">
+              <div class="stat-icon stat-blue">
+                <i class="fas fa-file-lines"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="statResumes">1</span>
+                <span class="stat-label">Resumes Created</span>
+              </div>
+              <div class="stat-trend up">
+                <i class="fas fa-arrow-up"></i> +12%
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-green">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="statATS">85</span>
+                <span class="stat-label">ATS Score</span>
+              </div>
+              <div class="stat-trend up">
+                <i class="fas fa-arrow-up"></i> +8%
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-purple">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="statCoverLetters">1</span>
+                <span class="stat-label">Cover Letters</span>
+              </div>
+              <div class="stat-trend neutral">
+                <i class="fas fa-minus"></i> 0%
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-orange">
+                <i class="fas fa-trophy"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="statCompleteness">45</span>
+                <span class="stat-label">Resume Completeness</span>
+              </div>
+              <div class="stat-trend up">
+                <i class="fas fa-arrow-up"></i> +15%
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <!-- Recent Resumes -->
+            <div class="dash-card recent-resumes">
+              <div class="dash-card-header">
+                <h3><i class="fas fa-clock-rotate"></i> Recent Resumes</h3>
+                <button class="btn btn-sm btn-ghost sidebar-nav-link" data-page="resume">
+                  View All <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+              <div class="dash-card-body" id="recentResumesList">
+                <div class="resume-item">
+                  <div class="resume-item-icon">
+                    <i class="fas fa-file-lines"></i>
+                  </div>
+                  <div class="resume-item-info">
+                    <strong>My Resume</strong>
+                    <span>Last edited: Today</span>
+                  </div>
+                  <div class="resume-item-status complete">
+                    <i class="fas fa-check-circle"></i> Complete
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="dash-card quick-actions">
+              <div class="dash-card-header">
+                <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+              </div>
+              <div class="dash-card-body">
+                <button class="quick-action-btn sidebar-nav-link" data-page="resume">
+                  <i class="fas fa-file-pen"></i>
+                  <div>
+                    <strong>Edit Resume</strong>
+                    <span>Continue where you left off</span>
+                  </div>
+                </button>
+                <button class="quick-action-btn sidebar-nav-link" data-page="cover-letter">
+                  <i class="fas fa-envelope"></i>
+                  <div>
+                    <strong>Generate Cover Letter</strong>
+                    <span>AI-powered cover letter</span>
+                  </div>
+                </button>
+                <button class="quick-action-btn sidebar-nav-link" data-page="ai-assistant">
+                  <i class="fas fa-wand-magic-sparkles"></i>
+                  <div>
+                    <strong>AI Career Advice</strong>
+                    <span>Get expert suggestions</span>
+                  </div>
+                </button>
+                <button class="quick-action-btn" id="dashExportBtn">
+                  <i class="fas fa-download"></i>
+                  <div>
+                    <strong>Export as PDF</strong>
+                    <span>Download your resume</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Resume Progress -->
+            <div class="dash-card progress-card">
+              <div class="dash-card-header">
+                <h3><i class="fas fa-chart-pie"></i> Resume Progress</h3>
+              </div>
+              <div class="dash-card-body">
+                <div class="progress-bars">
+                  <div class="progress-item">
+                    <div class="progress-info">
+                      <span>Personal Info</span>
+                      <span id="progPersonal">0%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" id="progPersonalFill" style="width:0%"></div>
+                    </div>
+                  </div>
+                  <div class="progress-item">
+                    <div class="progress-info">
+                      <span>Experience</span>
+                      <span id="progExperience">0%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" id="progExperienceFill" style="width:0%"></div>
+                    </div>
+                  </div>
+                  <div class="progress-item">
+                    <div class="progress-info">
+                      <span>Education</span>
+                      <span id="progEducation">0%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" id="progEducationFill" style="width:0%"></div>
+                    </div>
+                  </div>
+                  <div class="progress-item">
+                    <div class="progress-info">
+                      <span>Skills</span>
+                      <span id="progSkills">0%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" id="progSkillsFill" style="width:0%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ RESUME BUILDER ═══ -->
+        <div id="app-resume" class="app-page">
+          <div class="panel-split">
+            <div class="panel-form">
+              <div class="panel-header">
+                <h2><i class="fas fa-file-pen"></i> Resume Builder</h2>
+                <p class="panel-sub">Enter your details. ATS-friendly preview updates live.</p>
+              </div>
+
+              <!-- Personal Info -->
+              <div class="form-card">
+                <div class="card-header">
+                  <i class="fas fa-user"></i>
+                  <h3>Personal Information</h3>
+                </div>
+                <div class="card-body">
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="fullName">Full Name</label>
+                      <input type="text" id="fullName" placeholder="Jane Doe" />
+                    </div>
+                  </div>
+                  <div class="form-row cols-3">
+                    <div class="form-group">
+                      <label for="email">Email</label>
+                      <input type="email" id="email" placeholder="jane.doe@email.com" />
+                    </div>
+                    <div class="form-group">
+                      <label for="phone">Phone</label>
+                      <input type="tel" id="phone" placeholder="+1 (555) 123-4567" />
+                    </div>
+                    <div class="form-group">
+                      <label for="location">Location</label>
+                      <input type="text" id="location" placeholder="San Francisco, CA" />
+                    </div>
+                  </div>
+                  <div class="form-row cols-2">
+                    <div class="form-group">
+                      <label for="linkedin">LinkedIn URL</label>
+                      <input type="url" id="linkedin" placeholder="https://linkedin.com/in/janedoe" />
+                    </div>
+                    <div class="form-group">
+                      <label for="portfolio">Portfolio / Website</label>
+                      <input type="url" id="portfolio" placeholder="https://janedoe.dev" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Professional Summary -->
+              <div class="form-card">
+                <div class="card-header">
+                  <i class="fas fa-quote-left"></i>
+                  <h3>Professional Summary</h3>
+                  <button class="btn btn-sm btn-ghost ai-suggest-btn" data-field="summary">
+                    <i class="fas fa-wand-magic-sparkles"></i> AI Refine
+                  </button>
+                </div>
+                <div class="card-body">
+                  <div class="form-group">
+                    <textarea id="summary" rows="4" placeholder="e.g., Results-driven software engineer with 5+ years of experience building scalable web applications..."></textarea>
+                    <span class="char-count"><span id="summaryCount">0</span> / 300</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Work Experience -->
+              <div class="form-card" id="experience-section">
+                <div class="card-header">
+                  <i class="fas fa-briefcase"></i>
+                  <h3>Work Experience</h3>
+                  <button class="btn btn-sm btn-outline add-entry-btn" data-section="experience">
+                    <i class="fas fa-plus"></i> Add
+                  </button>
+                </div>
+                <div class="card-body" id="experienceContainer"></div>
+              </div>
+
+              <!-- Education -->
+              <div class="form-card" id="education-section">
+                <div class="card-header">
+                  <i class="fas fa-graduation-cap"></i>
+                  <h3>Education</h3>
+                  <button class="btn btn-sm btn-outline add-entry-btn" data-section="education">
+                    <i class="fas fa-plus"></i> Add
+                  </button>
+                </div>
+                <div class="card-body" id="educationContainer"></div>
+              </div>
+
+              <!-- Skills -->
+              <div class="form-card">
+                <div class="card-header">
+                  <i class="fas fa-code"></i>
+                  <h3>Skills</h3>
+                  <button class="btn btn-sm btn-ghost ai-suggest-btn" data-field="skills">
+                    <i class="fas fa-wand-magic-sparkles"></i> AI Suggest
+                  </button>
+                </div>
+                <div class="card-body">
+                  <div class="form-group">
+                    <div class="tags-input-wrapper" id="skillsInput">
+                      <div class="tags-container" id="skillsTags"></div>
+                      <input type="text" id="skillsField" placeholder="Type a skill and press Enter or comma..." />
+                    </div>
+                    <p class="help-text">Type and press Enter to add tags</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Certifications -->
+              <div class="form-card" id="certifications-section">
+                <div class="card-header">
+                  <i class="fas fa-certificate"></i>
+                  <h3>Certifications</h3>
+                  <button class="btn btn-sm btn-outline add-entry-btn" data-section="certification">
+                    <i class="fas fa-plus"></i> Add
+                  </button>
+                </div>
+                <div class="card-body" id="certificationContainer"></div>
+              </div>
+
+              <!-- Projects -->
+              <div class="form-card" id="projects-section">
+                <div class="card-header">
+                  <i class="fas fa-folder-open"></i>
+                  <h3>Projects</h3>
+                  <button class="btn btn-sm btn-outline add-entry-btn" data-section="project">
+                    <i class="fas fa-plus"></i> Add
+                  </button>
+                </div>
+                <div class="card-body" id="projectContainer"></div>
+              </div>
+
+              <!-- Languages -->
+              <div class="form-card" id="languages-section">
+                <div class="card-header">
+                  <i class="fas fa-language"></i>
+                  <h3>Languages</h3>
+                  <button class="btn btn-sm btn-outline" id="addLanguageBtn">
+                    <i class="fas fa-plus"></i> Add
+                  </button>
+                </div>
+                <div class="card-body" id="languageContainer">
+                  <!-- Language entries rendered by JS -->
+                </div>
+              </div>
+
+              <!-- Awards -->
+              <div class="form-card" id="awards-section">
+                <div class="card-header">
+                  <i class="fas fa-trophy"></i>
+                  <h3>Awards & Honors</h3>
+                  <button class="btn btn-sm btn-outline" id="addAwardBtn">
+                    <i class="fas fa-plus"></i> Add
+                  </button>
+                </div>
+                <div class="card-body" id="awardContainer">
+                  <!-- Award entries rendered by JS -->
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <button class="btn btn-primary" id="saveResumeBtn">
+                  <i class="fas fa-floppy-disk"></i> Save Resume
+                </button>
+                <button class="btn btn-outline" id="clearResumeBtn">
+                  <i class="fas fa-trash-can"></i> Clear All
+                </button>
+              </div>
+            </div>
+
+            <!-- Resume Preview -->
+            <div class="panel-preview">
+              <div class="preview-header">
+                <div class="preview-header-left">
+                  <i class="fas fa-eye"></i>
+                  <h3>Live ATS Preview</h3>
+                </div>
+                <div class="preview-badges">
+                  <span class="badge badge-success" id="atsScore">
+                    <i class="fas fa-check-circle"></i> ATS Ready
+                  </span>
+                  <button class="btn btn-sm btn-ghost" id="expandPreview" title="Full preview">
+                    <i class="fas fa-expand"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="preview-body" id="resumePreview">
+                <div class="preview-empty">
+                  <i class="fas fa-file-lines"></i>
+                  <p>Fill in your details to see a live ATS-friendly preview</p>
+                </div>
+              </div>
+              <div class="preview-footer">
+                <div class="ats-checks" id="atsChecks">
+                  <span class="check-item pass"><i class="fas fa-check"></i> Single column</span>
+                  <span class="check-item pass"><i class="fas fa-check"></i> Standard headings</span>
+                  <span class="check-item" id="checkContact"><i class="fas fa-circle"></i> Contact info</span>
+                  <span class="check-item" id="checkSummary"><i class="fas fa-circle"></i> Summary</span>
+                  <span class="check-item" id="checkBullets"><i class="fas fa-circle"></i> Bullet points</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ COVER LETTER ═══ -->
+        <div id="app-cover-letter" class="app-page">
+          <div class="panel-split">
+            <div class="panel-form">
+              <div class="panel-header">
+                <h2><i class="fas fa-envelope"></i> Cover Letter Generator</h2>
+                <p class="panel-sub">Generate a tailored cover letter in seconds.</p>
+              </div>
+              <div class="form-card">
+                <div class="card-header">
+                  <i class="fas fa-user"></i>
+                  <h3>Your Details</h3>
+                </div>
+                <div class="card-body">
+                  <div class="form-row cols-2">
+                    <div class="form-group">
+                      <label for="clName">Your Name</label>
+                      <input type="text" id="clName" placeholder="Jane Doe" />
+                    </div>
+                    <div class="form-group">
+                      <label for="clEmail">Your Email</label>
+                      <input type="email" id="clEmail" placeholder="jane.doe@email.com" />
+                    </div>
+                  </div>
+                  <div class="form-row cols-2">
+                    <div class="form-group">
+                      <label for="clPhone">Phone</label>
+                      <input type="tel" id="clPhone" placeholder="+1 (555) 123-4567" />
+                    </div>
+                    <div class="form-group">
+                      <label for="clLocation">Location</label>
+                      <input type="text" id="clLocation" placeholder="San Francisco, CA" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-card">
+                <div class="card-header">
+                  <i class="fas fa-building"></i>
+                  <h3>Recipient & Position</h3>
+                </div>
+                <div class="card-body">
+                  <div class="form-row cols-2">
+                    <div class="form-group">
+                      <label for="clCompany">Company Name</label>
+                      <input type="text" id="clCompany" placeholder="Acme Corp" />
+                    </div>
+                    <div class="form-group">
+                      <label for="clPosition">Position Title</label>
+                      <input type="text" id="clPosition" placeholder="Senior Software Engineer" />
+                    </div>
+                  </div>
+                  <div class="form-row cols-2">
+                    <div class="form-group">
+                      <label for="clHiringManager">Hiring Manager (optional)</label>
+                      <input type="text" id="clHiringManager" placeholder="Sarah Johnson" />
+                    </div>
+                    <div class="form-group">
+                      <label for="clTone">Tone</label>
+                      <select id="clTone">
+                        <option value="professional">Professional</option>
+                        <option value="enthusiastic">Enthusiastic</option>
+                        <option value="confident">Confident</option>
+                        <option value="concise">Concise</option>
+                        <option value="warm">Warm</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="clJobDescription">Job Description / Key Requirements</label>
+                      <textarea id="clJobDescription" rows="5" placeholder="Paste the job description here..."></textarea>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="clHighlights">Key Achievements to Highlight (optional)</label>
+                      <textarea id="clHighlights" rows="3" placeholder="e.g., Led a team of 10 engineers, shipped 3 major products"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-footer">
+                <button class="btn btn-primary" id="generateCoverLetterBtn">
+                  <i class="fas fa-wand-magic-sparkles"></i> Generate Cover Letter
+                </button>
+                <button class="btn btn-outline" id="clearCoverLetterBtn">
+                  <i class="fas fa-trash-can"></i> Clear
+                </button>
+              </div>
+            </div>
+            <div class="panel-preview">
+              <div class="preview-header">
+                <div class="preview-header-left">
+                  <i class="fas fa-eye"></i>
+                  <h3>Cover Letter Preview</h3>
+                </div>
+                <div class="preview-badges">
+                  <button class="btn btn-sm btn-ghost" id="copyCoverLetter" title="Copy to clipboard">
+                    <i class="fas fa-copy"></i>
+                  </button>
+                  <button class="btn btn-sm btn-ghost" id="exportCoverLetter" title="Export as PDF">
+                    <i class="fas fa-download"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="preview-body" id="coverLetterPreview">
+                <div class="preview-empty">
+                  <i class="fas fa-envelope-open-text"></i>
+                  <p>Fill in the details and click "Generate Cover Letter"</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ TEMPLATES ═══ -->
+        <div id="app-templates" class="app-page">
+          <div class="panel-header">
+            <h2><i class="fas fa-layer-group"></i> Resume Templates</h2>
+            <p class="panel-sub">Choose a professionally designed template optimized for your industry.</p>
+          </div>
+          <div class="templates-full-grid">
+            <div class="template-full-card active" data-template="classic">
+              <div class="template-full-thumb">
+                <div class="template-thumb-inner temp-classic-full">
+                  <div class="tf-header">
+                    <div class="tf-name">John Anderson</div>
+                    <div class="tf-contact">john@email.com | (555) 123-4567</div>
+                  </div>
+                  <div class="tf-line"></div>
+                  <div class="tf-section">
+                    <div class="tf-section-title">Experience</div>
+                    <div class="tf-item">
+                      <div class="tf-item-header"><strong>Senior Developer</strong> <span>2020 - Present</span></div>
+                      <div class="tf-item-text">Led development of microservices architecture serving 1M+ users</div>
+                    </div>
+                    <div class="tf-item">
+                      <div class="tf-item-header"><strong>Software Engineer</strong> <span>2018 - 2020</span></div>
+                      <div class="tf-item-text">Built RESTful APIs and improved performance by 40%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="template-full-info">
+                <div class="template-full-name">Classic Professional</div>
+                <p>Traditional single-column layout, perfect for corporate roles and experienced professionals. ATS-optimized with clear section headings.</p>
+                <div class="template-tags">
+                  <span>Corporate</span>
+                  <span>Finance</span>
+                  <span>Management</span>
+                  <span>Legal</span>
+                </div>
+                <button class="btn btn-primary btn-sm template-select-btn" data-template="classic">
+                  <i class="fas fa-check"></i> Selected
+                </button>
+              </div>
+            </div>
+            <div class="template-full-card" data-template="modern">
+              <div class="template-full-thumb">
+                <div class="template-thumb-inner temp-modern-full">
+                  <div class="tf-sidebar">
+                    <div class="tf-avatar"></div>
+                    <div class="tf-name-sm">Sarah Chen</div>
+                    <div class="tf-contact-sm">sarah@email.com</div>
+                    <div class="tf-line-sm"></div>
+                    <div class="tf-section-title-sm">Skills</div>
+                    <div class="tf-skill-tag">React</div>
+                    <div class="tf-skill-tag">Node.js</div>
+                    <div class="tf-skill-tag">Python</div>
+                  </div>
+                  <div class="tf-main">
+                    <div class="tf-section">
+                      <div class="tf-section-title">Experience</div>
+                      <div class="tf-item">
+                        <div class="tf-item-header"><strong>Product Designer</strong> <span>2021 - Present</span></div>
+                        <div class="tf-item-text">Designed user-centered interfaces for SaaS platform</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="template-full-info">
+                <div class="template-full-name">Modern Split</div>
+                <p>Contemporary two-column design with sidebar for skills and contact. Great for creative and tech roles.</p>
+                <div class="template-tags">
+                  <span>Tech</span>
+                  <span>Creative</span>
+                  <span>Marketing</span>
+                  <span>Design</span>
+                </div>
+                <button class="btn btn-outline btn-sm template-select-btn" data-template="modern">
+                  <i class="fas fa-arrow-right"></i> Select Template
+                </button>
+              </div>
+            </div>
+            <div class="template-full-card" data-template="minimal">
+              <div class="template-full-thumb">
+                <div class="template-thumb-inner temp-minimal-full">
+                  <div class="tf-header clean">
+                    <div class="tf-name">Alex Rivera</div>
+                    <div class="tf-contact">alex@email.com | San Francisco, CA</div>
+                  </div>
+                  <div class="tf-line thin"></div>
+                  <div class="tf-section">
+                    <div class="tf-section-title" style="text-transform:uppercase;font-size:9px;letter-spacing:2px;">Experience</div>
+                    <div class="tf-item">
+                      <div class="tf-item-header"><strong>Engineering Manager</strong></div>
+                      <div class="tf-item-text">Scaled engineering team from 5 to 20 engineers</div>
+                    </div>
+                    <div class="tf-item">
+                      <div class="tf-item-header"><strong>Senior Engineer</strong></div>
+                      <div class="tf-item-text">Led architecture redesign, reducing costs by 30%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="template-full-info">
+                <div class="template-full-name">Minimal Clean</div>
+                <p>Clean, minimal design with generous whitespace. Ideal for startups, design roles, and modern companies.</p>
+                <div class="template-tags">
+                  <span>Startup</span>
+                  <span>Design</span>
+                  <span>Product</span>
+                  <span>Consulting</span>
+                </div>
+                <button class="btn btn-outline btn-sm template-select-btn" data-template="minimal">
+                  <i class="fas fa-arrow-right"></i> Select Template
+                </button>
+              </div>
+            </div>
+            <div class="template-full-card" data-template="executive">
+              <div class="template-full-thumb">
+                <div class="template-thumb-inner temp-exec-full">
+                  <div class="tf-header">
+                    <div class="tf-name-lg">Dr. Emily Watson</div>
+                    <div class="tf-contact">emily@email.com | (555) 987-6543</div>
+                  </div>
+                  <div class="tf-line accent"></div>
+                  <div class="tf-section">
+                    <div class="tf-section-title" style="color:#1a365d;">Executive Summary</div>
+                    <div class="tf-item-text">Visionary healthcare executive with 15+ years driving organizational transformation</div>
+                  </div>
+                  <div class="tf-section">
+                    <div class="tf-section-title" style="color:#1a365d;">Leadership</div>
+                    <div class="tf-item">
+                      <div class="tf-item-header"><strong>VP of Operations</strong> <span>2019 - Present</span></div>
+                      <div class="tf-item-text">Managed $50M budget, led 200+ employees across 3 regions</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="template-full-info">
+                <div class="template-full-name">Executive</div>
+                <p>Sophisticated design for senior leadership roles. Emphasizes achievements, leadership, and strategic impact.</p>
+                <div class="template-tags">
+                  <span>Executive</span>
+                  <span>Leadership</span>
+                  <span>C-Suite</span>
+                  <span>Director</span>
+                </div>
+                <button class="btn btn-outline btn-sm template-select-btn" data-template="executive">
+                  <i class="fas fa-arrow-right"></i> Select Template
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ AI ASSISTANT ═══ -->
+        <div id="app-ai-assistant" class="app-page">
+          <div class="ai-layout">
+            <div class="ai-main">
+              <div class="panel-header">
+                <h2><i class="fas fa-wand-magic-sparkles"></i> AI Career Assistant</h2>
+                <p class="panel-sub">Get personalized suggestions, rewrites, and career advice.</p>
+              </div>
+              <div class="ai-chat" id="aiChat">
+                <div class="chat-messages" id="chatMessages">
+                  <div class="message bot">
+                    <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="msg-content">
+                      <p>👋 Hi! I'm your AI career assistant. Here's what I can help you with:</p>
+                      <ul>
+                        <li><strong>Write/refine</strong> your professional summary</li>
+                        <li><strong>Generate</strong> ATS-optimized bullet points</li>
+                        <li><strong>Suggest skills</strong> based on your experience</li>
+                        <li><strong>Tailor</strong> your resume for a specific job</li>
+                        <li><strong>Write</strong> a custom cover letter</li>
+                      </ul>
+                      <p>Try asking me something like "Improve my summary" or "Suggest skills for a React developer"</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="chat-input-area">
+                  <div class="quick-prompts" id="quickPrompts">
+                    <button class="chip" data-prompt="Improve my professional summary">✏️ Improve Summary</button>
+                    <button class="chip" data-prompt="Generate bullet points for a software engineer">📋 Bullet Points</button>
+                    <button class="chip" data-prompt="Suggest skills for a senior developer">💡 Suggest Skills</button>
+                    <button class="chip" data-prompt="Write a cover letter for a tech lead position">📝 Write CL</button>
+                  </div>
+                  <div class="chat-input-row">
+                    <textarea id="chatInput" rows="1" placeholder="Ask me anything about your resume or career..."></textarea>
+                    <button class="btn btn-primary" id="sendChatBtn" disabled>
+                      <i class="fas fa-paper-plane"></i>
+                    </button>
+                  </div>
+                  <p class="help-text" id="aiStatus">AI ready <span class="ai-dot"></span></p>
+                </div>
+              </div>
+            </div>
+            <div class="ai-sidebar">
+              <div class="sidebar-card">
+                <h4><i class="fas fa-chart-simple"></i> ATS Score</h4>
+                <div class="score-ring">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="52" class="score-bg" />
+                    <circle cx="60" cy="60" r="52" class="score-fill" id="atsScoreCircle" stroke-dasharray="326.73" stroke-dashoffset="50" />
+                  </svg>
+                  <span class="score-text" id="atsScoreNumber">85</span>
+                </div>
+                <p class="score-label">ATS Optimization</p>
+                <div class="score-breakdown" id="scoreBreakdown">
+                  <div class="score-bar"><span>Formatting</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div></div>
+                  <div class="score-bar"><span>Keywords</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div></div>
+                  <div class="score-bar"><span>Content</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></div>
+                </div>
+              </div>
+              <div class="sidebar-card">
+                <h4><i class="fas fa-lightbulb"></i> Quick Tips</h4>
+                <ul class="tips-list">
+                  <li>✓ Use action verbs (led, developed, implemented)</li>
+                  <li>✓ Quantify achievements with numbers</li>
+                  <li>✓ Keep resume to 1-2 pages</li>
+                  <li>✓ Customize for each job application</li>
+                  <li>✓ Use standard section headings</li>
+                </ul>
+              </div>
+              <div class="sidebar-card">
+                <h4><i class="fas fa-save"></i> Saved Versions</h4>
+                <div id="savedVersions"><p class="help-text">No saved versions yet</p></div>
+                <button class="btn btn-sm btn-outline" id="saveVersionBtn" style="width:100%;margin-top:0.5rem">
+                  <i class="fas fa-plus"></i> Save Current Version
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ SETTINGS ═══ -->
+        <div id="app-settings" class="app-page">
+          <div class="panel-header">
+            <h2><i class="fas fa-gear"></i> Settings</h2>
+            <p class="panel-sub">Manage your account and application preferences.</p>
+          </div>
+          <div class="settings-grid">
+            <div class="settings-section">
+              <div class="form-card">
+                <div class="card-header">
+                  <i class="fas fa-user"></i>
+                  <h3>Profile</h3>
+                </div>
+                <div class="card-body">
+                  <div class="form-row cols-2">
+                    <div class="form-group">
+                      <label for="settingsName">Display Name</label>
+                      <input type="text" id="settingsName" placeholder="Jane Doe" />
+                    </div>
+                    <div class="form-group">
+                      <label for="settingsEmail">Email</label>
+                      <input type="email" id="settingsEmail" placeholder="jane@email.com" />
+                    </div>
+                  </div>
+                  <div class="form-footer-inline">
+                    <button class="btn btn-primary btn-sm" id="saveProfileBtn">
+                      <i class="fas fa-check"></i> Save Changes
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <div class="card-header">
+                  <i class="fas fa-palette"></i>
+                  <h3>Appearance</h3>
+                </div>
+                <div class="card-body">
+                  <div class="settings-row">
+                    <div class="settings-row-info">
+                      <strong>Dark Mode</strong>
+                      <span>Switch between light and dark themes</span>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="settingsDarkMode" />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="settings-row">
+                    <div class="settings-row-info">
+                      <strong>Sidebar Collapsed</strong>
+                      <span>Minimize the sidebar for more screen space</span>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="settingsSidebarCollapsed" />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <div class="card-header">
+                  <i class="fas fa-key"></i>
+                  <h3>AI API Configuration</h3>
+                </div>
+                <div class="card-body">
+                  <p class="help-text" style="margin-bottom:0.75rem">Connect your AI provider to unlock all AI features. Your key is stored locally.</p>
+                  <div class="form-row cols-2">
+                    <div class="form-group">
+                      <label for="settingsApiProvider">Provider</label>
+                      <select id="settingsApiProvider">
+                        <option value="gemini">Google Gemini (Free)</option>
+                        <option value="groq">Groq (Free)</option>
+                        <option value="openai">OpenAI</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="settingsApiKey">API Key</label>
+                      <input type="password" id="settingsApiKey" placeholder="Paste your API key" />
+                    </div>
+                  </div>
+                  <div id="settingsProviderInfo" class="provider-info">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Get your free Gemini API key at <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a></span>
+                  </div>
+                  <div class="form-footer-inline" style="margin-top:0.75rem">
+                    <button class="btn btn-primary btn-sm" id="saveApiKeyBtn">
+                      <i class="fas fa-check"></i> Save API Key
+                    </button>
+                    <button class="btn btn-ghost btn-sm" id="clearApiKeyBtn">
+                      <i class="fas fa-trash-can"></i> Remove Key
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <div class="card-header">
+                  <i class="fas fa-trash-can"></i>
+                  <h3>Danger Zone</h3>
+                </div>
+                <div class="card-body">
+                  <div class="settings-row danger">
+                    <div class="settings-row-info">
+                      <strong>Clear All Data</strong>
+                      <span>Remove all your resumes, cover letters, and saved versions</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline" id="settingsClearData" style="color:var(--accent-danger);border-color:var(--accent-danger)">
+                      <i class="fas fa-trash-can"></i> Clear Data
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /app-pages -->
+    </div><!-- /app-content -->
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       MODALS
+       ══════════════════════════════════════════════════════════════ -->
+  <!-- Preview Modal -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fas fa-file-lines"></i> Full Resume Preview</h3>
+        <button class="btn btn-sm btn-ghost modal-close" id="closePreviewModal">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="fullPreviewContent"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="printResumeBtn">
+          <i class="fas fa-print"></i> Print / PDF
+        </button>
+        <button class="btn btn-outline modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       TEMPLATES
+       ══════════════════════════════════════════════════════════════ -->
+  <template id="experienceEntryTemplate">
+    <div class="entry-card" data-type="experience">
+      <div class="entry-header">
+        <span class="entry-number">1</span>
+        <button class="btn btn-sm btn-ghost remove-entry" title="Remove"><i class="fas fa-trash-can"></i></button>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>Job Title</label>
+          <input type="text" class="exp-title" placeholder="Senior Software Engineer" />
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" class="exp-company" placeholder="Acme Corp" />
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>Start Date</label>
+          <input type="text" class="exp-start" placeholder="Jan 2020" />
+        </div>
+        <div class="form-group">
+          <label>End Date</label>
+          <input type="text" class="exp-end" placeholder="Present" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Bullet Points</label>
+        <textarea class="exp-bullets" rows="4" placeholder="- Led development of a microservices architecture serving 1M+ users&#10;- Improved API response time by 40% through query optimization"></textarea>
+      </div>
+    </div>
+  </template>
+
+  <template id="educationEntryTemplate">
+    <div class="entry-card" data-type="education">
+      <div class="entry-header">
+        <span class="entry-number">1</span>
+        <button class="btn btn-sm btn-ghost remove-entry"><i class="fas fa-trash-can"></i></button>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>Degree</label>
+          <input type="text" class="edu-degree" placeholder="B.S. Computer Science" />
+        </div>
+        <div class="form-group">
+          <label>Institution</label>
+          <input type="text" class="edu-institution" placeholder="Stanford University" />
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>Graduation Year</label>
+          <input type="text" class="edu-year" placeholder="2018" />
+        </div>
+        <div class="form-group">
+          <label>GPA (optional)</label>
+          <input type="text" class="edu-gpa" placeholder="3.8" />
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="certificationEntryTemplate">
+    <div class="entry-card" data-type="certification">
+      <div class="entry-header">
+        <span class="entry-number">1</span>
+        <button class="btn btn-sm btn-ghost remove-entry"><i class="fas fa-trash-can"></i></button>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>Certification Name</label>
+          <input type="text" class="cert-name" placeholder="AWS Solutions Architect" />
+        </div>
+        <div class="form-group">
+          <label>Issuer</label>
+          <input type="text" class="cert-issuer" placeholder="Amazon Web Services" />
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>Year</label>
+          <input type="text" class="cert-year" placeholder="2023" />
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="projectEntryTemplate">
+    <div class="entry-card" data-type="project">
+      <div class="entry-header">
+        <span class="entry-number">1</span>
+        <button class="btn btn-sm btn-ghost remove-entry"><i class="fas fa-trash-can"></i></button>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>Project Name</label>
+          <input type="text" class="proj-name" placeholder="E-Commerce Platform" />
+        </div>
+        <div class="form-group">
+          <label>Technologies</label>
+          <input type="text" class="proj-tech" placeholder="React, Node.js, PostgreSQL" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea class="proj-desc" rows="3" placeholder="Built a full-stack e-commerce platform serving 50K+ monthly active users..."></textarea>
+      </div>
+    </div>
+  </template>
+
+  <template id="languageEntryTemplate">
+    <div class="entry-card" data-type="language">
+      <div class="entry-header">
+        <span class="entry-number">1</span>
+        <button class="btn btn-sm btn-ghost remove-entry"><i class="fas fa-trash-can"></i></button>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>Language</label>
+          <input type="text" class="lang-name" placeholder="English" />
+        </div>
+        <div class="form-group">
+          <label>Proficiency</label>
+          <select class="lang-proficiency">
+            <option value="Native">Native</option>
+            <option value="Fluent">Fluent</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Basic">Basic</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="awardEntryTemplate">
+    <div class="entry-card" data-type="award">
+      <div class="entry-header">
+        <span class="entry-number">1</span>
+        <button class="btn btn-sm btn-ghost remove-entry"><i class="fas fa-trash-can"></i></button>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label>Award Title</label>
+          <input type="text" class="award-name" placeholder="Employee of the Year" />
+        </div>
+        <div class="form-group">
+          <label>Issuer / Organization</label>
+          <input type="text" class="award-issuer" placeholder="Company Name" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Year</label>
+          <input type="text" class="award-year" placeholder="2024" />
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
